@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+  <title>Offline-first Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">OFFLINE-FIRST · INDEXEDDB · OUTBOX</p>
+        <h1>Трекер задач</h1>
+        <p class="subtitle">Создавайте и изменяйте задачи даже без интернета.</p>
+      </div>
+      <div class="status-card">
+        <span id="networkStatus" class="pill offline">Проверка сети…</span>
+        <span id="swStatus" class="muted">Service Worker: проверка…</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="queue-count">В очереди на отправку: <strong id="queueCount">0</strong></div>
+      <button id="syncButton" class="secondary" type="button">Синхронизировать сейчас</button>
+    </section>
+
+    <section class="panel">
+      <h2>Новая задача</h2>
+      <form id="taskForm">
+        <label class="sr-only" for="taskTitle">Название задачи</label>
+        <input id="taskTitle" name="title" maxlength="160" placeholder="Например: Проверить оборудование" required>
+        <label class="priority-label" for="taskPriority">Приоритет</label>
+        <select id="taskPriority" name="priority">
+          <option value="normal">Обычный</option>
+          <option value="high">Высокий</option>
+          <option value="low">Низкий</option>
+        </select>
+        <button type="submit">Добавить задачу</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Мои задачи</h2>
+        <span id="taskCount" class="muted">0 задач</span>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty">Пока задач нет. Добавьте первую задачу.</p>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="section-heading"><h2>Лог синхронизации</h2><button id="clearLog" class="link-button" type="button">Очистить</button></div>
+      <ol id="syncLog" class="log-list"><li>Приложение готово к работе.</li></ol>
+    </section>
+    <footer>Локальные данные хранятся в IndexedDB браузера.</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
